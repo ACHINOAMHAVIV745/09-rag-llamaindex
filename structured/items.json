@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T14:21:26.580404+00:00",
+  "sources": [
+    {
+      "tool": "copilot",
+      "files": [
+        {
+          "path": "data/copilot/copilot-instructions.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:5333c1ca94b47817660e5c02b2117edc805e711e5954daeda4bb645d0404d7da"
+        },
+        {
+          "path": "data/copilot/decisions.instructions.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:ce31f87099004da2b8daa0bc877923eb6cf7ab2f895747405d3185837d5d4667"
+        },
+        {
+          "path": "data/copilot/warnings.instructions.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:8e01743198acc68af3d77a2e710a21cb6f531bd4a4d523457a4ed2776c21afc7"
+        }
+      ]
+    },
+    {
+      "tool": "kiro",
+      "files": [
+        {
+          "path": "data/kiro/product.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:e39d71969c206e7c8d8f8c4ce04e7aad41720cfc30130a5e06af94fdf1a648c6"
+        },
+        {
+          "path": "data/kiro/structure.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:b62bb8a5e25e7f47598fab1618954ab42a8cafa7badc8165e44609ca726c7b61"
+        },
+        {
+          "path": "data/kiro/tech.md",
+          "last_modified": "2026-12-06",
+          "hash": "sha256:abc1d3af27f020514dc0729dae09016f07331985aeb4886097c21dcc0050c7a8"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "decisions": [],
+    "rules": [],
+    "warnings": []
+  }
+}
