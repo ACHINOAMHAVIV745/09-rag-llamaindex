@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T14:21:26.580404+00:00",
+  "generated_at": "2026-12-08T11:24:57.337280+00:00",
   "sources": [
     {
       "tool": "copilot",
@@ -44,8 +44,1101 @@
     }
   ],
   "items": {
-    "decisions": [],
-    "rules": [],
-    "warnings": []
+    "decisions": [
+      {
+        "title": "Database Migration",
+        "summary": "Migrated from SQLite to PostgreSQL 16 for improved performance and scalability.",
+        "tags": [
+          "db",
+          "migration"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-001",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Tech Stack"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Backend Architecture",
+        "summary": "Backend uses type hints everywhere, with thin routers and business logic in `services/`",
+        "tags": [
+          "backend",
+          "architecture"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-002",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Coding Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Frontend Component Style",
+        "summary": "Frontend uses function components and hooks only, no class components",
+        "tags": [
+          "frontend",
+          "architecture"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-003",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Coding Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "API Response Formatting",
+        "summary": "API responses use snake_case, converted to camelCase on the client side",
+        "tags": [
+          "api",
+          "formatting"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-004",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Coding Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Backend Framework Choice",
+        "summary": "Chose FastAPI over Flask for its built-in request validation with Pydantic and automatic OpenAPI documentation.",
+        "tags": [
+          "backend",
+          "framework"
+        ],
+        "date": "2026-09-14",
+        "supersedes": null,
+        "id": "dec-005",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-09-14 - Backend framework: FastAPI"
+        },
+        "observed_at": "2026-09-14"
+      },
+      {
+        "title": "Frontend Framework and Build Tool",
+        "summary": "Vite was chosen over Create React App for faster builds and because CRA is no longer maintained.",
+        "tags": [
+          "frontend",
+          "build"
+        ],
+        "date": "2026-09-14",
+        "supersedes": null,
+        "id": "dec-006",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-09-14 - Frontend: React + Vite + TypeScript"
+        },
+        "observed_at": "2026-09-14"
+      },
+      {
+        "title": "Database choice",
+        "summary": "Chose SQLite for the prototype stage to move fast.",
+        "tags": [
+          "db",
+          "prototype"
+        ],
+        "date": "2026-09-21",
+        "supersedes": null,
+        "id": "dec-007",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-09-21 - Database: SQLite (temporary)"
+        },
+        "observed_at": "2026-09-21"
+      },
+      {
+        "title": "Database Migration to PostgreSQL",
+        "summary": "Migrated from SQLite to PostgreSQL 16 due to SQLite's inability to handle concurrent writes from multiple users.",
+        "tags": [
+          "db",
+          "migration"
+        ],
+        "date": "2026-10-05",
+        "supersedes": "2026-09-21",
+        "id": "dec-008",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-10-05 - Database: migrated to PostgreSQL"
+        },
+        "observed_at": "2026-10-05"
+      },
+      {
+        "title": "UI Language Support",
+        "summary": "The interface will support Hebrew (default) and English languages.",
+        "tags": [
+          "ui",
+          "localization"
+        ],
+        "date": "2026-10-20",
+        "supersedes": null,
+        "id": "dec-009",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-10-20 - UI languages: Hebrew and English"
+        },
+        "observed_at": "2026-10-20"
+      },
+      {
+        "title": "RTL approach using `dir` attribute",
+        "summary": "The `dir` attribute on the `<html>` element is set according to the active language for RTL support.",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "date": "2026-10-22",
+        "supersedes": null,
+        "id": "dec-010",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-10-22 - RTL approach: `dir` attribute on `<html>`"
+        },
+        "observed_at": "2026-10-22"
+      },
+      {
+        "title": "Primary Brand Color",
+        "summary": "Primary brand color set to blue #2563EB.",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "date": "2026-11-03",
+        "supersedes": null,
+        "id": "dec-011",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-03 - Primary color: Blue"
+        },
+        "observed_at": "2026-11-03"
+      },
+      {
+        "title": "Add due_date column to tasks table",
+        "summary": "A nullable column `due_date` of type timestamp with time zone was added to the `tasks` table.",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "date": "2026-11-12",
+        "supersedes": null,
+        "id": "dec-012",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-12 - DB change: added `due_date` to `tasks`"
+        },
+        "observed_at": "2026-11-12"
+      },
+      {
+        "title": "Primary color change",
+        "summary": "Changed primary color from blue to teal #0F766E due to poor contrast with new status badges.",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "date": "2026-11-20",
+        "supersedes": "2026-11-03",
+        "id": "dec-013",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-20 - Primary color changed to Teal"
+        },
+        "observed_at": "2026-11-20"
+      },
+      {
+        "title": "Add Arabic as UI language",
+        "summary": "Arabic was added as a third UI language alongside Hebrew and English.",
+        "tags": [
+          "ui",
+          "localization"
+        ],
+        "date": "2026-11-25",
+        "supersedes": null,
+        "id": "dec-014",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-25 - Arabic added as a third UI language"
+        },
+        "observed_at": "2026-11-25"
+      },
+      {
+        "title": "RTL approach update",
+        "summary": "Switch to Tailwind logical properties to avoid bugs caused by manual flipping in Arabic screens.",
+        "tags": [
+          "ui",
+          "rtl"
+        ],
+        "date": "2026-11-25",
+        "supersedes": "2026-10-22 RTL approach",
+        "id": "dec-015",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-25 - RTL approach updated: logical properties only"
+        },
+        "observed_at": "2026-11-25"
+      },
+      {
+        "title": "Database schema change: priority_label removal",
+        "summary": "Replaced text column `tasks.priority_label` with integer column `tasks.priority` for better performance and consistency.",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "date": "2026-11-28",
+        "supersedes": null,
+        "id": "dec-016",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-28 - DB change: `priority_label` removed from `tasks`"
+        },
+        "observed_at": "2026-11-28"
+      },
+      {
+        "title": "Add task_comments table",
+        "summary": "A new table `task_comments` was added to store comments related to tasks.",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "date": "2026-12-01",
+        "supersedes": null,
+        "id": "dec-017",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-12-01 - DB change: new table `task_comments`"
+        },
+        "observed_at": "2026-12-01"
+      },
+      {
+        "title": "Attachment Storage",
+        "summary": "Attachments are stored on disk under `server/uploads/` instead of in the database.",
+        "tags": [
+          "storage",
+          "architecture"
+        ],
+        "date": "2026-12-03",
+        "supersedes": null,
+        "id": "dec-018",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-12-03 - Attachments stored on disk, not in DB"
+        },
+        "observed_at": "2026-12-03"
+      },
+      {
+        "title": "Task comments deletion strategy",
+        "summary": "Use ON DELETE CASCADE for task comments deletion without implementing soft delete.",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "date": "2026-12-01",
+        "supersedes": null,
+        "id": "dec-019",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## `task_comments` deletion - severity: LOW"
+        },
+        "observed_at": "2026-12-01"
+      },
+      {
+        "title": "AI Model Choice",
+        "summary": "AWS Bedrock models (Nova Pro, Claude Sonnet 3.7/4) were chosen for item generation, crafting logic, item appraisal, pricing, and image generation.",
+        "tags": [
+          "ai",
+          "integration",
+          "aws"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-020",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/product.md",
+          "anchor": "## AI Integration"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "System-based Architecture",
+        "summary": "The client uses a system-based architecture where independent systems communicate via events.",
+        "tags": [
+          "architecture",
+          "frontend"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-021",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "### Frontend Systems Architecture"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Server Test Location",
+        "summary": "Server tests are placed in `__tests__/` directories alongside source code.",
+        "tags": [
+          "testing",
+          "structure"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-022",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "### Testing Structure"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Client Test Framework",
+        "summary": "Client tests use Vitest with Vue Test Utils.",
+        "tags": [
+          "testing",
+          "client"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-023",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "### Testing Structure"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Test Configuration",
+        "summary": "Test configuration is stored in respective package.json files.",
+        "tags": [
+          "testing",
+          "configuration"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-024",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "### Testing Structure"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "JavaScript Runtime Choice",
+        "summary": "Bun was chosen as the primary JavaScript runtime for both client and server development.",
+        "tags": [
+          "runtime",
+          "javascript"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-025",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Runtime & Build System"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Containerization Tool",
+        "summary": "Docker/Podman was selected for containerized development with compose orchestration.",
+        "tags": [
+          "containerization",
+          "dev-environment"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-026",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Runtime & Build System"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Type Safety Language",
+        "summary": "TypeScript was adopted throughout the codebase to ensure type safety.",
+        "tags": [
+          "language",
+          "type-safety"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-027",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Runtime & Build System"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vue.js 3",
+        "summary": "Chose Vue.js 3 as the component-based UI framework using Composition API.",
+        "tags": [
+          "frontend",
+          "framework"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-028",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Frontend (Client)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Pinia",
+        "summary": "Selected Pinia for state management to handle reactive game state.",
+        "tags": [
+          "frontend",
+          "state-management"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-029",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Frontend (Client)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vite",
+        "summary": "Adopted Vite as the build tool and development server.",
+        "tags": [
+          "frontend",
+          "build-tool"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-030",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Frontend (Client)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vue Router",
+        "summary": "Implemented Vue Router for client-side routing.",
+        "tags": [
+          "frontend",
+          "routing"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-031",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Frontend (Client)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vitest",
+        "summary": "Chose Vitest as the unit testing framework.",
+        "tags": [
+          "frontend",
+          "testing"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-032",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Frontend (Client)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "WebSocket Server Choice",
+        "summary": "Bun WebSocket Server was chosen for real-time bidirectional communication.",
+        "tags": [
+          "communication",
+          "server"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-033",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Backend (Server)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "AWS Integration",
+        "summary": "AWS SDK was chosen for integration with AWS services.",
+        "tags": [
+          "cloud",
+          "integration"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-034",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Backend (Server)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Image Processing Library",
+        "summary": "Sharp was chosen as the image processing library.",
+        "tags": [
+          "image",
+          "processing"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-035",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Backend (Server)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Caching and Session Management",
+        "summary": "Redis was chosen for caching and session management.",
+        "tags": [
+          "caching",
+          "session"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-036",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Backend (Server)"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "AI Model Integration",
+        "summary": "Amazon Bedrock was chosen for AI model integration with specific models (Nova Pro, Claude Sonnet 3.7/4, Nova Canvas, Titan Text Embeddings v2).",
+        "tags": [
+          "ai",
+          "integration"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-037",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## AWS Services"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Database Choice for Game State",
+        "summary": "DynamoDB was selected for game state and inventory persistence.",
+        "tags": [
+          "db",
+          "game"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-038",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## AWS Services"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "User Authentication",
+        "summary": "Amazon Cognito was chosen for user authentication and authorization.",
+        "tags": [
+          "auth"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-039",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## AWS Services"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Asset Storage and Delivery",
+        "summary": "S3 and CloudFront were selected for asset storage and content delivery.",
+        "tags": [
+          "storage",
+          "cdn"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-040",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## AWS Services"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vector Database for Image Matching",
+        "summary": "MemoryDB was chosen as the vector database for image matching.",
+        "tags": [
+          "db",
+          "image"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-041",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## AWS Services"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "ESLint Integration",
+        "summary": "ESLint was chosen for linting with Vue and TypeScript configurations to ensure code quality.",
+        "tags": [
+          "linting",
+          "code quality"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-042",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Code Quality"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Prettier Integration",
+        "summary": "Prettier was selected for code formatting to maintain consistent code style.",
+        "tags": [
+          "formatting",
+          "code quality"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-043",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Code Quality"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "TypeScript Strict Mode",
+        "summary": "TypeScript strict type checking was enabled to enhance code reliability and maintainability.",
+        "tags": [
+          "typescript",
+          "code quality"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-044",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Code Quality"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "title": "Vitest for Unit Testing",
+        "summary": "Vitest was adopted for unit testing with coverage reporting to ensure comprehensive test coverage.",
+        "tags": [
+          "testing",
+          "code quality"
+        ],
+        "date": null,
+        "supersedes": null,
+        "id": "dec-045",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/tech.md",
+          "anchor": "## Code Quality"
+        },
+        "observed_at": "2026-12-06"
+      }
+    ],
+    "rules": [
+      {
+        "rule": "The interface must fully support RTL",
+        "scope": "ui",
+        "notes": null,
+        "date": null,
+        "id": "rule-001",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Project Overview"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Every DB schema change must be done through an Alembic migration. Never edit tables manually.",
+        "scope": "db",
+        "notes": null,
+        "date": null,
+        "id": "rule-002",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Coding Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "All user-facing text goes through i18n keys. No hard-coded strings in components.",
+        "scope": "ui",
+        "notes": null,
+        "date": null,
+        "id": "rule-003",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## Coding Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Every Hebrew and Arabic screen must render RTL using Tailwind logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`) instead of `ml-*`, `mr-*`, `left-*`, `right-*`. Code blocks, file paths and API routes shown in the UI stay LTR.",
+        "scope": "ui",
+        "notes": null,
+        "date": null,
+        "id": "rule-004",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## UI Rules"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Primary color must be Teal `#0F766E`.",
+        "scope": "ui",
+        "notes": "Changed from blue on 2026-11-20, see decisions.",
+        "date": null,
+        "id": "rule-005",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## UI Rules"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Font must be Heebo for Hebrew and Inter for English.",
+        "scope": "ui",
+        "notes": null,
+        "date": null,
+        "id": "rule-006",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## UI Rules"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Attachments larger than 10 MB must be rejected on the client before upload.",
+        "scope": "ui",
+        "notes": null,
+        "date": null,
+        "id": "rule-007",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## UI Rules"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Only PostgreSQL 16 is allowed as the database.",
+        "scope": "db",
+        "notes": null,
+        "date": "2026-10-05",
+        "id": "rule-008",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-10-05 - Database: migrated to PostgreSQL"
+        },
+        "observed_at": "2026-10-05"
+      },
+      {
+        "rule": "Only Tailwind logical properties (ms-*, me-*, ps-*, pe-*, start-*, end-*) are allowed for RTL styling.",
+        "scope": "ui",
+        "notes": null,
+        "date": "2026-11-25",
+        "id": "rule-009",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/decisions.instructions.md",
+          "anchor": "## 2026-11-25 - RTL approach updated: logical properties only"
+        },
+        "observed_at": "2026-11-25"
+      },
+      {
+        "rule": "Never edit a migration that was already applied. Always create a new migration instead.",
+        "scope": "backend",
+        "notes": null,
+        "date": null,
+        "id": "rule-010",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Applied migrations - severity: HIGH"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Never log, commit, or print `JWT_SECRET` in error messages.",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-011",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## `JWT_SECRET` - severity: HIGH"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "The primary color must be changed only in the `client/src/theme/colors.ts` file.",
+        "scope": "ui",
+        "notes": "Hard-coded hex values in components are not allowed.",
+        "date": "2026-11-20",
+        "id": "rule-012",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Theme colors - severity: MEDIUM"
+        },
+        "observed_at": "2026-11-20"
+      },
+      {
+        "rule": "All three upload size limit enforcements (client, FastAPI endpoint, reverse proxy) must change together.",
+        "scope": "general",
+        "notes": null,
+        "date": "2026-12-03",
+        "id": "rule-013",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Upload size limit - severity: MEDIUM"
+        },
+        "observed_at": "2026-12-03"
+      },
+      {
+        "rule": "WebSocket messages must follow consistent naming patterns (kebab-case)",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-014",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "### Message-Driven Communication"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Use kebab-case for file names, component names, and message types",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-015",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "## File Naming Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Use camelCase for JavaScript/TypeScript variables and functions",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-016",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "## File Naming Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Use PascalCase for Vue components and TypeScript interfaces",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-017",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "## File Naming Conventions"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "rule": "Prefer .ts extensions for TypeScript files, use .js for legacy word lists",
+        "scope": "general",
+        "notes": null,
+        "date": null,
+        "id": "rule-018",
+        "source": {
+          "tool": "kiro",
+          "file": "data/kiro/structure.md",
+          "anchor": "## File Naming Conventions"
+        },
+        "observed_at": "2026-12-06"
+      }
+    ],
+    "warnings": [
+      {
+        "area": "JWT_SECRET environment variable",
+        "message": "Never commit the JWT_SECRET to version control",
+        "severity": "high",
+        "date": null,
+        "id": "warn-001",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/copilot-instructions.md",
+          "anchor": "## How to Run"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "area": "JWT validation hook in auth middleware",
+        "message": "Do not change without running the full auth test suite (`pytest tests/auth`)",
+        "severity": "high",
+        "date": "2026-10-31",
+        "id": "warn-002",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Auth middleware - severity: HIGH"
+        },
+        "observed_at": "2026-10-31"
+      },
+      {
+        "area": "server/migrations/versions/0009_priority_int",
+        "message": "Editing this file would break every environment that already ran it.",
+        "severity": "high",
+        "date": "2026-11-28",
+        "id": "warn-003",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Applied migrations - severity: HIGH"
+        },
+        "observed_at": "2026-11-28"
+      },
+      {
+        "area": "`JWT_SECRET`",
+        "message": "Do not log, commit, or print in error messages.",
+        "severity": "high",
+        "date": null,
+        "id": "warn-004",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## `JWT_SECRET` - severity: HIGH"
+        },
+        "observed_at": "2026-12-06"
+      },
+      {
+        "area": "Translation keys",
+        "message": "Do not rename existing keys. Arabic and Hebrew translators work from the key list, and a renamed key silently falls back to English.",
+        "severity": "medium",
+        "date": "2026-11-25",
+        "id": "warn-005",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Translation keys - severity: MEDIUM"
+        },
+        "observed_at": "2026-11-25"
+      },
+      {
+        "area": "Upload size limit enforcement",
+        "message": "Changing the limit in one place only causes confusing errors.",
+        "severity": "medium",
+        "date": "2026-12-03",
+        "id": "warn-006",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## Upload size limit - severity: MEDIUM"
+        },
+        "observed_at": "2026-12-03"
+      },
+      {
+        "area": "task_comments deletion",
+        "message": "Do not add soft delete to tasks without handling comments too.",
+        "severity": "low",
+        "date": "2026-12-01",
+        "id": "warn-007",
+        "source": {
+          "tool": "copilot",
+          "file": "data/copilot/warnings.instructions.md",
+          "anchor": "## `task_comments` deletion - severity: LOW"
+        },
+        "observed_at": "2026-12-01"
+      }
+    ]
   }
 }

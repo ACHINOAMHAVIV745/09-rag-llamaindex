@@ -26,7 +26,7 @@ load_dotenv()
 
 INDEX_NAME = "first"
 NAMESPACE = "md-docs"
-LLM_MODEL = "command-r-plus"
+LLM_MODEL = "command-a-03-2025"
 
 TOP_K = 5
 MIN_SCORE = 0.3

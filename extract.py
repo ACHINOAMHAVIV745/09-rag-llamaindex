@@ -10,7 +10,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from llama_index.core.node_parser import MarkdownNodeParser
-from llama_index.core.prompts import PromptTemplate
+from llama_index.core.program import LLMTextCompletionProgram
 from llama_index.llms.cohere import Cohere
 
 from prepare import load_documents
@@ -19,17 +19,26 @@ from schema import ExtractedItems
 load_dotenv()
 
 OUTPUT_FILE = Path("structured/items.json")
-LLM_MODEL = "command-r-plus"
+LLM_MODEL = "command-a-03-2025"
 MIN_SECTION_CHARS = 40          # skip sections that are only a title
-SECONDS_BETWEEN_CALLS = 3.5     # stay under the Cohere trial rate limit
+SECONDS_BETWEEN_CALLS = 4       # trial key: max 20 calls per minute
+RATE_LIMIT_WAIT = 60            # if we still hit the limit, wait a full minute
 
-PROMPT = PromptTemplate(
-    "You extract structured information from documentation written by AI coding tools.\n"
-    "Read the section below and extract every technical decision, rule/guideline and warning it contains.\n"
-    "Only extract what is explicitly written. If the section contains none of them, return empty lists.\n\n"
-    "Section: {anchor}\n"
-    "---\n{text}\n---"
-)
+PROMPT = """You extract structured information from documentation files written by AI coding tools.
+
+Extract only items that are explicitly written in the section:
+- decisions: a technical choice that was made (technology, approach, design, database/schema change).
+- rules: an instruction developers must follow ("must", "always", "never", "only ... allowed", naming conventions).
+- warnings: something sensitive, fragile, risky or "do not touch". If the section heading mentions a severity (LOW/MEDIUM/HIGH) or the text warns about what can break, extract it as a WARNING (with that severity), not as a rule.
+Do NOT extract plain lists of shell commands, folder descriptions or general product descriptions.
+Every item must be a full object with all its fields, not a plain string.
+If nothing fits, return empty lists.
+
+Section: {anchor}
+---
+{text}
+---
+"""
 
 ID_PREFIX = {"decisions": "dec", "rules": "rule", "warnings": "warn"}
 
@@ -42,8 +51,34 @@ def section_anchor(section):
     return section.metadata.get("header_path", "/")
 
 
+def extract_with_retry(program, anchor, text):
+    """One LLM call. On rate limit (429) waits and tries once more."""
+    for attempt in range(2):
+        try:
+            return program(anchor=anchor, text=text)
+        except Exception as e:
+            if "429" in str(e) and attempt == 0:
+                print(f"    rate limit - waiting {RATE_LIMIT_WAIT}s and retrying")
+                time.sleep(RATE_LIMIT_WAIT)
+                continue
+            print(f"    extraction failed: {str(e)[:200]}")
+            return None
+
+
 def main():
-    llm = Cohere(api_key=os.environ["COHERE_API_KEY"], model=LLM_MODEL)
+    if not os.getenv("COHERE_API_KEY"):
+        print("COHERE_API_KEY is missing in .env - stopping.")
+        return
+
+    llm = Cohere(api_key=os.environ["COHERE_API_KEY"], model=LLM_MODEL, temperature=0)
+
+    # Structured Data Extraction: the schema is sent inside the prompt,
+    # and the answer is parsed and validated into ExtractedItems
+    program = LLMTextCompletionProgram.from_defaults(
+        output_cls=ExtractedItems,
+        prompt_template_str=PROMPT,
+        llm=llm,
+    )
 
     documents = load_documents()
     sections = MarkdownNodeParser().get_nodes_from_documents(documents)
@@ -58,7 +93,6 @@ def main():
         abs_path = meta["file_path"]
         rel_path = os.path.relpath(abs_path).replace("\\", "/")
 
-        # remember every source file (for the "sources" part of the JSON)
         sources.setdefault(tool, {})[rel_path] = {
             "path": rel_path,
             "last_modified": meta.get("last_modified_date"),
@@ -72,13 +106,12 @@ def main():
         anchor = section_anchor(section)
         print(f"[{i}/{len(sections)}] {tool} | {rel_path} | {anchor}")
 
-        try:
-            extracted = llm.structured_predict(ExtractedItems, PROMPT, anchor=anchor, text=text)
-        except Exception as e:
-            print(f"    extraction failed: {e}")
+        extracted = extract_with_retry(program, anchor, text)
+        time.sleep(SECONDS_BETWEEN_CALLS)   # always wait, also after a failure
+
+        if extracted is None:
             continue
 
-        # add id + source to every item (the code knows the source, not the LLM)
         source = {"tool": tool, "file": rel_path, "anchor": anchor}
         for kind in items:
             for obj in getattr(extracted, kind):
@@ -88,7 +121,8 @@ def main():
                 item["observed_at"] = item.get("date") or meta.get("last_modified_date")
                 items[kind].append(item)
 
-        time.sleep(SECONDS_BETWEEN_CALLS)
+        found = sum(len(getattr(extracted, k)) for k in items)
+        print(f"    found {found} items")
 
     output = {
         "schema_version": "1.0",

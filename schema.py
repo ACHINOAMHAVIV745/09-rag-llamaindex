@@ -1,6 +1,5 @@
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
-
+from pydantic import BaseModel, Field, field_validator
 
 # ---------- What the LLM extracts from each section ----------
 
@@ -19,6 +18,10 @@ class Rule(BaseModel):
     scope: Literal["ui", "backend", "db", "general"] = Field(description="Which part of the system it applies to")
     notes: Optional[str] = Field(None, description="Exceptions or extra details, if any")
     date: Optional[str] = Field(None, description="Date the rule was set, YYYY-MM-DD, only if written in the text")
+    @field_validator("scope", mode="before")
+    @classmethod
+    def lowercase(cls, v):
+        return v.lower() if isinstance(v, str) else v
 
 
 class Warning(BaseModel):
@@ -27,7 +30,10 @@ class Warning(BaseModel):
     message: str = Field(description="What must not be done / what is risky")
     severity: Literal["low", "medium", "high"]
     date: Optional[str] = Field(None, description="Date it was marked, YYYY-MM-DD, only if written in the text")
-
+    @field_validator("severity", mode="before")
+    @classmethod
+    def lowercase(cls, v):
+        return v.lower() if isinstance(v, str) else v
 
 class ExtractedItems(BaseModel):
     """All items found in one documentation section. Lists may be empty."""
