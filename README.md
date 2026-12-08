@@ -43,12 +43,14 @@
 ├── draw_flow.py           # ציור תרשים הזרימה
 ├── workflow_flow.html     # תרשים הזרימה (פותחים בדפדפן)
 ├── lib/                   # קבצי JS שהתרשים צריך (נוצרו אוטומטית)
+├── requirements.txt       # החבילות הנדרשות
 └── TEST_RESULTS.md        # תוצאות בדיקה של 9 שאלות
 ```
 
 ## התקנה והרצה
 
 ### 1. התקנת חבילות
+נדרש Python 3.12.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
@@ -80,8 +82,8 @@ python app.py            # פותח צ'אט בכתובת http://127.0.0.1:7860
 - **Chunking:** `MarkdownNodeParser` (חיתוך לפי כותרות, שומר `header_path`) ואחריו `SentenceSplitter` לסעיפים ארוכים.
 - **Embedding:** Cohere `embed-multilingual-v3.0`, כדי לתמוך בשאלות בעברית.
 - **Indexing:** `VectorStoreIndex` על Pinecone, עם metadata: כלי, קובץ, כותרת, תאריך שינוי.
-- **Retrieve → Postprocess → Synthesize:** Retriever (top 5), סינון לפי ציון דמיון (סף 0.3), Response Synthesizer.
-  בגרסת ה-MVP הסינון נעשה עם `SimilarityPostprocessor`. ב-Workflow הוא עבר לתוך ה-Step `evaluate`, כי שם הציון גם מחליט על המשך הזרימה (תשובה או ניסיון חוזר).
+- **Retrieve → Postprocess → Synthesize:** Retriever (top 5), `SimilarityPostprocessor` (סף 0.3), Response Synthesizer.
+  ה-Postprocessor רץ בתוך ה-Step `evaluate`, כי שם התוצאה שלו גם מחליטה על המשך הזרימה (תשובה או ניסיון חוזר).
 
 ### שלב ב' - Workflow מבוסס אירועים
 הקוד בנוי כ-`Workflow` של LlamaIndex. כל Step מקבל Event ומחזיר Event שקובע את הצעד הבא.
@@ -171,7 +173,6 @@ python app.py            # פותח צ'אט בכתובת http://127.0.0.1:7860
 - איחוד כפילויות בחילוץ.
 - מנגנון שסופר הופעות של נושא בין קבצים, לשאלות מסוג "מה חוזר".
 - בחירת פרויקט (סינון לפי metadata) כשיש כמה פרויקטים בנתונים.
-- להחזיר את `SimilarityPostprocessor` כרכיב נפרד ב-Workflow.
 
 **האם שינוי קטן שינה משמעותית את איכות התפקוד?**
 כן, כמה פעמים:

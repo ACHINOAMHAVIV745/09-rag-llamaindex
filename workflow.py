@@ -5,6 +5,7 @@ import json
 import os
 from datetime import date
 
+from llama_index.core.postprocessor import SimilarityPostprocessor
 from dotenv import load_dotenv
 from pinecone import Pinecone
 from llama_index.core import VectorStoreIndex, get_response_synthesizer
@@ -205,7 +206,8 @@ class DocsRAGWorkflow(Workflow):
     async def evaluate(self, ctx: Context, ev: RetrievedEvent) -> SynthesizeEvent | RetryEvent | StopEvent:
         scores = [round(n.score or 0, 2) for n in ev.nodes]
         print(f"    retrieval scores: {scores}")
-        good_nodes = [n for n in ev.nodes if (n.score or 0) >= MIN_SCORE]
+        postprocessor = SimilarityPostprocessor(similarity_cutoff=MIN_SCORE)
+        good_nodes = postprocessor.postprocess_nodes(ev.nodes)
         if good_nodes:
             return SynthesizeEvent(nodes=good_nodes)
 
