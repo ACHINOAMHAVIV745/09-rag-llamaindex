@@ -8,6 +8,8 @@ from datetime import date
 from dotenv import load_dotenv
 from pinecone import Pinecone
 from llama_index.core import VectorStoreIndex, get_response_synthesizer
+from llama_index.core.llms import ChatMessage
+from llama_index.core.program import LLMTextCompletionProgram
 from llama_index.core.prompts import PromptTemplate
 from llama_index.core.schema import NodeWithScore
 from llama_index.core.selectors import LLMSingleSelector
@@ -56,12 +58,19 @@ QUERY_PROMPT = PromptTemplate(
     "Today is {today}.\n"
     "Translate the user question into a structured query over extracted project items "
     "(decisions, rules, warnings).\n"
+    "- 'sensitive', 'risky', 'do not touch', 'fragile' mean item_type = warnings.\n"
+    "- Set keyword ONLY for a specific technical topic (e.g. rtl, db, auth, color). "
+    "Never use words that just describe the item type (sensitive, warning, decision, rule, change) "
+    "as the keyword. If there is no specific topic, keyword must be null.\n"
     "Question: {query}"
 )
 
 STRUCTURED_ANSWER_PROMPT = PromptTemplate(
     "Answer the question using ONLY the items below (JSON). They are sorted newest first.\n"
-    "If the question asks for a list, include every item. Mention dates where relevant.\n"
+    "Item types: 'warnings' are the items marked as sensitive / risky / fragile / do-not-touch; "
+    "'decisions' are technical decisions; 'rules' are guidelines developers must follow.\n"
+    "The items were already filtered to match the question: mention EVERY item, do not drop any. "
+    "Mention dates where relevant.\n"
     "If an item says it supersedes an older one, treat the newer one as the valid one.\n\n"
     "Items:\n{items}\n\n"
     "Question: {query}\n"
@@ -117,6 +126,9 @@ class DocsRAGWorkflow(Workflow):
         self.retriever = index.as_retriever(similarity_top_k=TOP_K)
         self.synthesizer = get_response_synthesizer(llm=self.llm, response_mode="compact")
         self.selector = LLMSingleSelector.from_defaults(llm=self.llm)
+        self.query_program = LLMTextCompletionProgram.from_defaults(
+            output_cls=StructuredQuery, prompt=QUERY_PROMPT, llm=self.llm
+        )
         self.items = load_items()   # None if extract.py was not run yet
 
     # Step 1: validate the question (no LLM)
@@ -151,9 +163,8 @@ class DocsRAGWorkflow(Workflow):
     @step
     async def structured_query(self, ctx: Context, ev: StructuredQueryEvent) -> StructuredResultEvent | QueryEvent:
         today = date.today()
-        q = await self.llm.astructured_predict(
-            StructuredQuery, QUERY_PROMPT, query=ev.query, today=today.isoformat()
-        )
+        q = await self.query_program.acall(query=ev.query, today=today.isoformat())
+        print(f"    structured query: {q.model_dump()}")
         await ctx.store.set("structured_query", q.model_dump())
 
         results = run_query(q, self.items, today)
@@ -192,6 +203,8 @@ class DocsRAGWorkflow(Workflow):
 
     @step
     async def evaluate(self, ctx: Context, ev: RetrievedEvent) -> SynthesizeEvent | RetryEvent | StopEvent:
+        scores = [round(n.score or 0, 2) for n in ev.nodes]
+        print(f"    retrieval scores: {scores}")
         good_nodes = [n for n in ev.nodes if (n.score or 0) >= MIN_SCORE]
         if good_nodes:
             return SynthesizeEvent(nodes=good_nodes)
@@ -217,8 +230,8 @@ class DocsRAGWorkflow(Workflow):
             "that would likely appear in such documentation. Return only the query.\n\n"
             f"Question: {original}"
         )
-        response = await self.llm.acomplete(prompt)
-        return QueryEvent(query=str(response).strip())
+        response = await self.llm.achat([ChatMessage(role="user", content=prompt)])
+        return QueryEvent(query=response.message.content.strip())
 
     @step
     async def synthesize(self, ctx: Context, ev: SynthesizeEvent) -> StopEvent:

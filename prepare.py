@@ -63,7 +63,7 @@ def chunk_documents(documents):
 def build_index(nodes):
     embed_model = CohereEmbedding(
         api_key=os.environ["COHERE_API_KEY"],
-        model_name="embed-english-v3.0",
+        model_name="embed-multilingual-v3.0",
         input_type="search_document",
     )
 

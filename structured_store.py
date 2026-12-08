@@ -15,11 +15,16 @@ def load_items():
 
 
 def item_date(item):
-    value = item.get("observed_at") or ""
+    value = item.get("date") or item.get("observed_at") or ""
     try:
         return date.fromisoformat(value[:10])
     except ValueError:
         return date.min
+
+
+def sort_key(item):
+    """Items with an explicit date come before items dated only by file time."""
+    return (item.get("date") is not None, item_date(item))
 
 
 def run_query(q: StructuredQuery, items: dict, today: date) -> list[dict]:
@@ -36,13 +41,15 @@ def run_query(q: StructuredQuery, items: dict, today: date) -> list[dict]:
                 continue
             if q.scope and kind == "rules" and item.get("scope") != q.scope:
                 continue
-            if q.since_days is not None and item_date(item) < today - timedelta(days=q.since_days):
-                continue
+            if q.since_days is not None:
+                # time filter only works on items with an explicit date in the text
+                if not item.get("date") or item_date(item) < today - timedelta(days=q.since_days):
+                    continue
             found.append({"type": kind, **item})
 
-        found.sort(key=item_date, reverse=True)   # newest first
+        found.sort(key=sort_key, reverse=True)  # explicit dates first, newest first
         if q.latest_only:
-            found = found[:1]
+            found = found[:3]
         results.extend(found)
 
     return results

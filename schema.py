@@ -65,3 +65,7 @@ class StructuredQuery(BaseModel):
     latest_only: bool = Field(
         False, description="True if the user asks for the current / latest / most up-to-date version"
     )
+    @field_validator("item_type", "severity", "scope", mode="before")
+    @classmethod
+    def lowercase(cls, v):
+        return v.lower() if isinstance(v, str) else v
